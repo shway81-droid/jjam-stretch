@@ -1,0 +1,38 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate data
+        run: npm test
+      - name: Bump service worker cache version
+        # sw.js의 CACHE_NAME을 이번 배포 커밋 SHA로 치환해 캐시를 자동 무효화한다.
+        run: |
+          sed -i "s|const CACHE_NAME = '[^']*';|const CACHE_NAME = 'jjam-stretch-${GITHUB_SHA::7}';|" sw.js
+          echo "캐시 버전 → $(grep 'const CACHE_NAME' sw.js)"
+      - name: Publish to gh-pages branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages
+          touch .nojekyll
+          git add -A
+          git commit -m "Deploy ${GITHUB_SHA}"
+          git push -f origin gh-pages
