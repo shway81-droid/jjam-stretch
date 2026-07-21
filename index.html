@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>짬짬이 스트레칭 — 교실 자투리 시간 스트레칭 가이드</title>
+  <meta name="description" content="교실 전자칠판에서 딸깍 한 번으로 시작하는 초등 스트레칭 100동작. 룰렛·오늘의 랜덤·상황별 세트, 설치·로그인 없음, 오프라인 동작.">
+  <meta name="theme-color" content="#12A57C">
+  <meta property="og:title" content="짬짬이 스트레칭">
+  <meta property="og:description" content="딸깍 한 번이면 우리 반 스트레칭 시작! 전자칠판 최적화 100동작.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-icon">🤸</span>
+      <span class="brand-name">짬짬이 스트레칭</span>
+    </a>
+    <div class="topbar-actions">
+      <label class="seat-toggle" title="랜덤·룰렛에서 자리에서 가능한 동작만 뽑기">
+        <input type="checkbox" id="seat-only">
+        <span>🪑 자리에서만</span>
+      </label>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 홈 -->
+    <section id="screen-home" class="screen">
+      <div class="menu-grid" id="menu-grid" aria-label="스트레칭 메뉴"></div>
+
+      <section class="recent-section" id="recent-section" hidden>
+        <h2>🕒 최근 사용</h2>
+        <div class="recent-row" id="recent-row"></div>
+      </section>
+
+      <section class="library">
+        <h2>전체 동작 <span id="lib-count" class="lib-count"></span></h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="🔍 동작 검색" aria-label="동작 검색">
+          <div class="chips" id="cat-chips" aria-label="카테고리 필터"></div>
+          <div class="chips" id="space-chips" aria-label="공간 필터"></div>
+          <div class="chips fav-row">
+            <button class="chip" id="fav-only" type="button" aria-pressed="false">⭐ 즐겨찾기만 보기</button>
+            <button class="chip chip-action" id="fav-roulette" type="button">🎲 즐겨찾기만 룰렛</button>
+          </div>
+        </div>
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>⚠️ 아프면 바로 멈추세요. 모든 동작은 천천히, 지긋이!</p>
+        <p><a href="https://github.com/shway81-droid/jjam" target="_blank" rel="noopener">🎮 짬짬이 교실</a>의 자매 프로젝트</p>
+      </footer>
+    </section>
+
+    <!-- 동작 실행 / 세트 재생 (player.js가 렌더) -->
+    <section id="screen-play" class="screen" hidden></section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
