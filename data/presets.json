@@ -1,0 +1,10 @@
+[
+  { "id": "daily", "name": "오늘의 랜덤 스트레칭", "emoji": "🎯", "kind": "daily", "estMin": 3, "desc": "매일 바뀌는 오늘의 미션!" },
+  { "id": "roulette", "name": "룰렛 스트레칭", "emoji": "🎲", "kind": "roulette", "estMin": 1, "desc": "두구두구… 뭐가 나올까?" },
+  { "id": "sleepy", "name": "졸릴 때", "emoji": "😴", "nums": [71, 73, 44, 76], "estMin": 3, "desc": "잠을 확 깨워요" },
+  { "id": "computer", "name": "컴퓨터 많이 했을 때", "emoji": "💻", "nums": [1, 10, 15, 21, 24], "estMin": 3, "desc": "목·어깨·손목을 풀어요" },
+  { "id": "eyes", "name": "눈이 피곤할 때", "emoji": "👀", "nums": [55, 51, 54, 58], "estMin": 2, "desc": "지친 눈을 쉬게 해요" },
+  { "id": "focus", "name": "시험 전 집중", "emoji": "📚", "nums": [92, 96, 61, 63], "estMin": 3, "desc": "차분하게 집중 모드로" },
+  { "id": "rainy", "name": "비 오는 날 몸풀기", "emoji": "🌧️", "nums": [73, 74, 81, 86, 90], "estMin": 5, "desc": "실내에서 신나게 5분" },
+  { "id": "calm", "name": "마음을 차분하게", "emoji": "😌", "nums": [91, 93, 94, 100], "estMin": 3, "desc": "들뜬 마음을 가라앉혀요" }
+]
